@@ -1,7 +1,7 @@
 package service;
 
 import dao.GenericDao;
-import exceptions.CpfDuplicadoException;
+import exceptions.BusinessException;
 import model.Pessoa;
 
 import java.io.IOException;
@@ -17,12 +17,20 @@ public class PessoaService {
     }
 
     public boolean salvar(Pessoa pessoa) throws IOException,
-            ClassNotFoundException, CpfDuplicadoException {
+            ClassNotFoundException, BusinessException{
         Set<Pessoa> pessoas = pessoaDao.read();
+
         if(pessoas.contains(pessoa)){
-            throw new CpfDuplicadoException(
+            throw new BusinessException(
                     "Já existe usuário com esse CPF");
         }
+
+        if(pessoa.getIdade()<18){
+            throw new BusinessException(
+                    "Pessoa deve ter mais de 18 anos"
+            );
+        }
+
         return pessoaDao.create(pessoa);
     }
 }

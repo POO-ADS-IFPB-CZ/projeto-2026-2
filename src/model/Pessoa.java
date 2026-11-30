@@ -1,6 +1,8 @@
 package model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.Objects;
 
 public class Pessoa implements Serializable {
@@ -8,12 +10,12 @@ public class Pessoa implements Serializable {
     private static final long serialVersionUID = 1L;
     private String cpf;
     private String nome;
+    private LocalDate nascimento;
 
-    //add construtor, get, set, toString, equals, hashCode
-
-    public Pessoa(String cpf, String nome) {
+    public Pessoa(String cpf, String nome, LocalDate nascimento) {
         this.cpf = cpf;
         this.nome = nome;
+        this.nascimento = nascimento;
     }
 
     public String getCpf() {
@@ -32,11 +34,20 @@ public class Pessoa implements Serializable {
         this.nome = nome;
     }
 
+    public LocalDate getNascimento() {
+        return nascimento;
+    }
+
+    public void setNascimento(LocalDate nascimento) {
+        this.nascimento = nascimento;
+    }
+
     @Override
     public String toString() {
         return "Pessoa{" +
                 "cpf='" + cpf + '\'' +
                 ", nome='" + nome + '\'' +
+                ", nascimento=" + nascimento +
                 '}';
     }
 
@@ -50,4 +61,10 @@ public class Pessoa implements Serializable {
     public int hashCode() {
         return Objects.hashCode(cpf);
     }
+
+    public int getIdade(){
+        return Period.between(nascimento,
+                LocalDate.now()).getYears();
+    }
+
 }
