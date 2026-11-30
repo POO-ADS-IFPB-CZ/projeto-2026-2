@@ -45,4 +45,14 @@ public class PessoaService {
         return pessoaDao.read().stream().toList();
     }
 
+    //TODO: Criar método para atualizar. Tratar exceções
+    public boolean atualizar(Pessoa pessoa) throws BusinessException,
+            IOException, ClassNotFoundException {
+        if(pessoa.getIdade()<18){
+            throw new BusinessException(
+                    "Idade deve ser maior que 18");
+        }
+        return pessoaDao.update(pessoa);
+    }
+
 }
