@@ -48,4 +48,15 @@ public class GenericDao <T>{
         }
     }
 
+    public boolean update(T objeto) throws IOException,
+            ClassNotFoundException {
+        Set<T> objetos = read();
+        if(objetos.contains(objeto)){
+            objetos.remove(objeto);
+            objetos.add(objeto);
+            atualizarArquivo(objetos);
+        }
+        return false;
+    }
+
 }
