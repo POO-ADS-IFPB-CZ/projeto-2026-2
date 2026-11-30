@@ -55,6 +55,7 @@ public class GenericDao <T>{
             objetos.remove(objeto);
             objetos.add(objeto);
             atualizarArquivo(objetos);
+            return true;
         }
         return false;
     }
