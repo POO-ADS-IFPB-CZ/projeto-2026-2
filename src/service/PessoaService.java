@@ -5,6 +5,7 @@ import exceptions.BusinessException;
 import model.Pessoa;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Set;
 
 //Gerenciar as regras de negócio
@@ -33,4 +34,15 @@ public class PessoaService {
 
         return pessoaDao.create(pessoa);
     }
+
+    public boolean deletar(Pessoa pessoa) throws IOException,
+            ClassNotFoundException {
+        return pessoaDao.deletar(pessoa);
+    }
+
+    public List<Pessoa> listar() throws IOException,
+            ClassNotFoundException {
+        return pessoaDao.read().stream().toList();
+    }
+
 }
