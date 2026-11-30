@@ -6,7 +6,7 @@ void main(){
     try{
         GenericDao<Pessoa> daoPessoa = new GenericDao<>(
                 "Pessoas.dat");
-        if(daoPessoa.update(new Pessoa("111.111.111-01",
+        if(daoPessoa.deletar(new Pessoa("111.111.111-01",
                 "João da Silva"))){
             System.out.println("Salvo com sucesso");
         }else{
