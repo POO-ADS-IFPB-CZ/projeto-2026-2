@@ -1,18 +1,20 @@
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 void main(){
 
-    ImageIcon icon = new ImageIcon("ok.png");
-    String perfis[] = {"Aluno", "Professor", "Gestor"};
-    int retorno = JOptionPane.showOptionDialog(
-            null,
-            "Escolha seu perfil",
-            "Entrada de dados",
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.QUESTION_MESSAGE,
-            icon,
-            perfis,
-            perfis[0]);
-    System.out.println(retorno);
+    JFileChooser chooser = new JFileChooser();
+    chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+    chooser.setMultiSelectionEnabled(true);
+    FileNameExtensionFilter filtro =
+            new FileNameExtensionFilter(
+                    "Imagens",
+                    "png", "jpg", "svg");
+    chooser.setFileFilter(filtro);
+    chooser.setDialogTitle("Escolha um arquivo");
+    chooser.showDialog(null, "OK");
+
+    File file = chooser.getSelectedFile();
+    System.out.println(file.getPath());
 
 }
