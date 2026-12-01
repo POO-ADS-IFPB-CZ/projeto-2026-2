@@ -13,8 +13,8 @@ public class PessoaService {
 
     GenericDao<Pessoa> pessoaDao;
 
-    public PessoaService() throws IOException {
-        pessoaDao = new GenericDao<>("Pessoa.dat");
+    public PessoaService(String path) throws IOException {
+        pessoaDao = new GenericDao<>(path);
     }
 
     public boolean salvar(Pessoa pessoa) throws IOException,
