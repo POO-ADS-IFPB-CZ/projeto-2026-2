@@ -1,20 +1,12 @@
-import dao.GenericDao;
-import model.Pessoa;
+import javax.swing.*;
 
 void main(){
 
-    try{
-        GenericDao<Pessoa> daoPessoa = new GenericDao<>(
-                "Pessoas.dat");
-        if(daoPessoa.deletar(new Pessoa("111.111.111-01",
-                "João da Silva"))){
-            System.out.println("Salvo com sucesso");
-        }else{
-            System.out.println("Falha ao salvar");
-        }
-        System.out.println(daoPessoa.read());
-    }catch(IOException | ClassNotFoundException ex){
-        System.out.println("Falha ao manipular arquivo");
-    }
+    ImageIcon icon = new ImageIcon("ok.png");
+    JOptionPane.showMessageDialog(null,
+            "Salvo com sucesso",
+            "Confirmação",
+            JOptionPane.INFORMATION_MESSAGE,
+            icon);
 
 }
