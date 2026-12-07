@@ -4,6 +4,7 @@ import dao.GenericDao;
 import exceptions.BusinessException;
 import model.Pessoa;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
@@ -13,8 +14,13 @@ public class PessoaService {
 
     GenericDao<Pessoa> pessoaDao;
 
-    public PessoaService(String path) throws IOException {
+    public PessoaService(File parent) throws IOException {
+        String path = parent.getAbsolutePath()+"/Pessoas.dat";
         pessoaDao = new GenericDao<>(path);
+    }
+
+    public PessoaService() throws IOException {
+        pessoaDao = new GenericDao<>("Pessoas.dat");
     }
 
     public boolean salvar(Pessoa pessoa) throws IOException,
