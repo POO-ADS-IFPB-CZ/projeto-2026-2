@@ -9,6 +9,7 @@ public class TelaLogin extends JDialog {
     private JTextField textField1;
     private JPasswordField passwordField1;
     private JButton entrarButton;
+    private JButton criarContaButton;
     private JButton buttonOK;
 
     public TelaLogin() {
@@ -27,6 +28,11 @@ public class TelaLogin extends JDialog {
                     passwordField1.getPassword());
             System.out.println(email);
             System.out.println(senha);
+        });
+        criarContaButton.addActionListener(e ->{
+            TelaCadastro telaCadastro = new TelaCadastro();
+            telaCadastro.pack();
+            telaCadastro.setVisible(true);
         });
     }
 
