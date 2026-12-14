@@ -7,11 +7,7 @@ void main(){
 
     UsuarioServicePostgre service = new UsuarioServicePostgre();
     try{
-        if(service.salvar(new Usuario(1,
-                "paulo@gmail.com",
-                "123456"))){
-            System.out.println("Salvo com sucesso");
-        }
+        System.out.println(service.getUsuarios());
     } catch (SQLException e) {
         throw new RuntimeException(e);
     } catch (IOException e) {
