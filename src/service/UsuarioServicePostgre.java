@@ -6,7 +6,10 @@ import model.Usuario;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UsuarioServicePostgre {
 
@@ -22,6 +25,25 @@ public class UsuarioServicePostgre {
             stmt.setString(2, usuario.getSenha());
             return stmt.executeUpdate()>0;
         }
+    }
+
+    public List<Usuario> getUsuarios() throws SQLException,
+            IOException, ClassNotFoundException {
+        List<Usuario> usuarios = new ArrayList<>();
+        ConFactory conFactory = new ConFactory();
+        try(Connection connection = conFactory.getConnection()){
+            PreparedStatement stmt = connection.prepareStatement(
+                    "SELECT * FROM usuario");
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()){
+                int id = rs.getInt("id");
+                String email = rs.getString("email");
+                String senha = rs.getString("senha");
+                Usuario usuario = new Usuario(id, email, senha);
+                usuarios.add(usuario);
+            }
+        }
+        return usuarios;
     }
 
 }
